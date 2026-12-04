@@ -237,4 +237,4 @@ nav.main a{white-space:nowrap;padding:9px 10px}
 @media (max-width:1100px){nav.main a{padding:9px 7px;font-size:.95rem}}
 @media (max-width:980px){.hdr .acts-h{display:none}.tiles ul,.res{grid-template-columns:1fr 1fr}.steps.three{grid-template-columns:1fr}}
 @media (max-width:640px){.tiles ul,.res{grid-template-columns:1fr}.tiles{margin-top:0}}
-.simg{display:block;width:calc(100% + 56px);max-width:none;margin:-26px -28px 18px;height:200px;object-fit:cover;border-radius:18px 18px 0 0}
+.simg{display:block;width:calc(100% + 56px);max-width:none;margin:-26px -28px 18px;height:240px;object-fit:cover;object-position:center 35%;border-radius:18px 18px 0 0}
