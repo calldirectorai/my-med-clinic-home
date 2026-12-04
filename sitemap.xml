@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://calldirectorai.github.io/my-med-clinic-home/services/</loc>
-    <lastmod>2026-12-04T21:13:05.147Z</lastmod>
+    <loc>https://calldirectorai.github.io/my-med-clinic-home/</loc>
+    <lastmod>2026-12-04T22:00:30.890Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://calldirectorai.github.io/my-med-clinic-home/senior-care/</loc>
-    <lastmod>2026-12-04T21:12:58.777Z</lastmod>
+    <lastmod>2026-12-04T22:00:17.968Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://calldirectorai.github.io/my-med-clinic-home/services/</loc>
+    <lastmod>2026-12-04T21:59:55.151Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://calldirectorai.github.io/my-med-clinic-home/new-patients/</loc>
-    <lastmod>2026-12-04T21:12:52.624Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://calldirectorai.github.io/my-med-clinic-home/insurance/</loc>
-    <lastmod>2026-12-04T21:12:45.164Z</lastmod>
+    <lastmod>2026-12-04T21:59:32.154Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://calldirectorai.github.io/my-med-clinic-home/contact/</loc>
-    <lastmod>2026-12-04T21:12:39.360Z</lastmod>
+    <lastmod>2026-12-04T21:59:31.477Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://calldirectorai.github.io/my-med-clinic-home/about/</loc>
-    <lastmod>2026-12-04T21:12:33.475Z</lastmod>
+    <lastmod>2026-12-04T21:59:30.897Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://calldirectorai.github.io/my-med-clinic-home/</loc>
-    <lastmod>2026-12-04T21:12:26.995Z</lastmod>
+    <loc>https://calldirectorai.github.io/my-med-clinic-home/insurance/</loc>
+    <lastmod>2026-12-04T21:59:30.420Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
