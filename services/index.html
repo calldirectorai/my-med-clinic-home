@@ -378,9 +378,16 @@
 })();
 </script>
 <script id="mmc-links">
-/* athenahealth links: paste the clinic's URLs here when we have them. Empty = fallback link stays. */
-window.MMC_LINKS={book:'',portal:'',pay:''};
-(function(){var L=window.MMC_LINKS;document.querySelectorAll('[data-link]').forEach(function(a){var u=L[a.getAttribute('data-link')];if(u){a.setAttribute('href',u);a.setAttribute('target','_blank');a.setAttribute('rel','noopener');}});
+/* athenahealth links: paste the clinic's URLs here when we have them. Empty = interim "Request a visit" mode. */
+window.MMC_LINKS={book:'',portal:'' ,pay:''};
+(function(){var L=window.MMC_LINKS,b=document.querySelector('a.brand'),up=(b&&b.getAttribute('href')==='../')?'../':'';
+function swap(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/Book an appointment|Book appointment/,'Request a visit').replace('Book visit','Request visit');}}
+document.querySelectorAll('[data-link]').forEach(function(a){var k=a.getAttribute('data-link'),u=L[k];
+if(u){a.setAttribute('href',u);a.setAttribute('target','_blank');a.setAttribute('rel','noopener');return;}
+if(k==='book'){a.setAttribute('href',up+'contact/#request');swap(a);return;}
+var h=a.closest('li')||a.closest('article')||a;h.style.display='none';});
+if(!L.book){var p=document.querySelector('#mmcNotice p');if(p)p.innerHTML='<strong>New patients welcome:</strong> request your first visit online and our front desk will call you to schedule. <a href="'+up+'contact/#request">Request a visit</a>';
+document.querySelectorAll('.tiles ul').forEach(function(u){u.style.gridTemplateColumns='repeat(auto-fit,minmax(240px,1fr))';});}
 var n=document.getElementById('mmcNotice');if(n){try{if(sessionStorage.getItem('mmcNotice')==='x')n.remove();}catch(e){}var x=n.querySelector('button');if(x)x.addEventListener('click',function(){n.remove();try{sessionStorage.setItem('mmcNotice','x')}catch(e){}});}})();
 </script>
 <script id="cd-links">(function(){if(location.hostname.indexOf('calldirector.ai')<0)return;var M={'':'HqrtiSJaPs','services':'xSN6Capwt','senior-care':'NdpjrU','insurance':'krLX5FC','about':'d6dJKEz3X6','contact':'bPZivtc','new-patients':'HTLyYWBZmS'};document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(https?:|tel:|mailto:|#)/.test(h))return;var m=h.replace(/^(\.\.\/)+/,'').match(/^([a-z-]*)\/?(#.*)?$/);if(!m||!(m[1] in M))return;a.setAttribute('href','/p/'+M[m[1]]+(m[2]||''));});})();</script>
