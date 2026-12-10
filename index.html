@@ -380,18 +380,25 @@
 <label class="sched-card"><input type="radio" name="sched-reason" value="Physical (sports, camp, DOT)">Physical (sports, camp, DOT)</label>
 <label class="sched-card"><input type="radio" name="sched-reason" value="Something else">Something else</label>
 </div></fieldset>
+<fieldset id="sched-modes" disabled><legend><span class="sched-num">3</span> How would you like to be seen?</legend>
+<div class="sched-grid">
+<label class="sched-card"><input type="radio" name="sched-mode" value="In-person"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6m-3-3v6m-3 10v-6h6v6"/></svg>In-person</label>
+<label class="sched-card"><input type="radio" name="sched-mode" value="Virtual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4z"/></svg>Virtual</label>
+</div></fieldset>
 <a class="sched-go" role="link" aria-disabled="true">Continue</a>
 <p class="sched-help">Not sure which visit you need? Call <a href="tel:+13015401332">(301) 540-1332</a></p>
 </div></section>
 <script>
 (function(){
   var section=document.querySelector('.scheduler'), contact=document.querySelector('nav.main a[href*="contact"]');
-  var reasons=section.querySelector('#sched-reasons'), go=section.querySelector('.sched-go');
+  var reasons=section.querySelector('#sched-reasons'), modes=section.querySelector('#sched-modes'), go=section.querySelector('.sched-go');
   function sync(){
     reasons.disabled=!section.querySelector('input[value="new"]').checked;
     var choice=reasons.querySelector('input:checked');
-    if(!reasons.disabled&&choice){
-      go.href=contact.getAttribute('href').split('#')[0]+'?reason='+encodeURIComponent(choice.value)+'#request';
+    modes.disabled=reasons.disabled||!choice;
+    var mode=modes.querySelector('input:checked');
+    if(!modes.disabled&&mode){
+      go.href=contact.getAttribute('href').split('#')[0]+'?reason='+encodeURIComponent(choice.value+' - '+mode.value)+'#request';
       go.removeAttribute('aria-disabled');
     }else{
       go.removeAttribute('href');go.setAttribute('aria-disabled','true');
