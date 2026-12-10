@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- BASE:START (managed by Coding Agent — do not edit) -->
+<base href="/my-med-clinic-home/book/">
+<!-- BASE:END -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+
+<!-- SEO Meta Tags -->
+<title>Book an Appointment | My Med Clinic, Germantown MD</title>
+<meta name="description" content="Choose a provider, a day and a time for your visit at My Med Clinic in Germantown, MD. In-person and virtual visits. Call (301) 540-1332." />
+<meta property="og:title" content="Book an Appointment | My Med Clinic, Germantown MD" />
+<meta property="og:description" content="Choose a provider, a day and a time for your visit at My Med Clinic in Germantown, MD. In-person and virtual visits. Call (301) 540-1332." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Book an Appointment | My Med Clinic, Germantown MD" />
+<meta name="twitter:description" content="Choose a provider, a day and a time for your visit at My Med Clinic in Germantown, MD. In-person and virtual visits. Call (301) 540-1332." />
+<!-- End SEO Meta Tags -->
+<script data-lp-token-hydrate>
+(function(){try{
+  var slug="lp-mxhxgoi2-wxu3u";
+  var SITEK="";
+  var SK='lp_access_'+slug;
+  var map={access_token:'lp_pw_',allowlist_access_token:'lp_al_',pin_access_token:'lp_pin_',paywall_access_token:'lp_paid_'};
+  function siteTok(){try{return SITEK?localStorage.getItem(SITEK):null;}catch(e){return null;}}
+  var u=new URL(location.href);var found=null;var changed=false;
+  var PINP=true;
+  if(!PINP){try{localStorage.removeItem('lp_pin_'+slug);if(SITEK)localStorage.removeItem(SITEK);}catch(e){}}
+  Object.keys(map).forEach(function(p){var v=u.searchParams.get(p);if(v){found=v;try{if(PINP||p!=='pin_access_token'){localStorage.setItem(map[p]+slug,v);if(SITEK&&p==='pin_access_token')localStorage.setItem(SITEK,v);}}catch(e){}if(p==='pin_access_token'){try{sessionStorage.setItem('lp_fresh_'+slug,'1');}catch(e){}}u.searchParams.delete(p);changed=true;}});
+  if(found){try{sessionStorage.setItem(SK,found);}catch(e){}}
+  else{try{if(!sessionStorage.getItem(SK)){var t=localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();if(t)sessionStorage.setItem(SK,t);}}catch(e){}}
+  if(changed){try{history.replaceState(null,'',u.toString());}catch(e){}}
+  function getTok(){try{return sessionStorage.getItem(SK)||localStorage.getItem('lp_pw_'+slug)||localStorage.getItem('lp_al_'+slug)||localStorage.getItem('lp_pin_'+slug)||localStorage.getItem('lp_paid_'+slug)||siteTok();}catch(e){return null;}}
+  function needsToken(url,method){if(!url)return false;var s=String(url);var m=(method||'GET').toUpperCase();var isSheetWrite=(m==='POST'||m==='PATCH'||m==='PUT'||m==='DELETE')&&/\/sheet-rows(\/|$|\?)/.test(s);var isSheetRead=/\/sheet-data(\/|$|\?)/.test(s);var isLlm=/\/api\/landing-pages\/public\/[^/]+\/(llm|llm-config)(\/|$|\?)/.test(s);return isSheetWrite||isSheetRead||isLlm;}
+  if(window.fetch){var _f=window.fetch;window.fetch=function(input,init){try{var url=typeof input==='string'?input:(input&&input.url)||'';var method=(init&&init.method)||(input&&input.method)||'GET';if(needsToken(url,method)){var tok=getTok();if(tok){init=init||{};var h=new Headers(init.headers||(typeof input!=='string'?input.headers:undefined)||{});if(!h.has('X-Landing-Page-Token'))h.set('X-Landing-Page-Token',tok);init.headers=h;}}}catch(e){}return _f.call(this,input,init);};}
+  if(window.XMLHttpRequest){var _o=XMLHttpRequest.prototype.open;var _s=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__lpM=m;this.__lpU=u;return _o.apply(this,arguments);};XMLHttpRequest.prototype.send=function(){try{if(needsToken(this.__lpU,this.__lpM)){var tok=getTok();if(tok)this.setRequestHeader('X-Landing-Page-Token',tok);}}catch(e){}return _s.apply(this,arguments);};}
+}catch(e){}})();
+</script>
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://app.calldirector.ai/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=10549');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='tVUq4cC';
+  var apiBase='https://app.calldirector.ai';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    var phone=findPhone();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    var __pLoc=(document.documentElement.lang||navigator.language||'en');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,phone:phone||'',amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,locale:__pLoc,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var sidP=urlParams.get('session_id');
+      if(sidP){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidP})}).catch(function(){});}catch(e){}}
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||('Thank you for purchasing '+pName+'.');
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-pay-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var pBtn=document.getElementById('lp-pay-success-btn');
+      if(pBtn){pBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<script data-cart>
+(function(){
+  var slug='tVUq4cC';
+  var apiBase='https://app.calldirector.ai';
+  var successSubtext='';var successBtnLabel='Continue';var successBtnColor='#16a34a';var successRedirect='';
+  function findCartEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  function findCartPhone(){var ids=['phone','phoneNumber','phone-number','tel','telephone','mobile','mobileNumber','cell','contact-phone','buyer-phone'];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.trim())return el.value.trim();}var inputs=document.querySelectorAll('input[type="tel"],input[name*="phone"],input[name*="tel"],input[name*="mobile"],input[placeholder*="phone"],input[placeholder*="Phone"]');for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.trim())return inputs[j].value.trim();}return '';}
+  var __realCart=function(arg){
+    var items, email='', customerName='', successUrl, cancelUrl, currency;
+    if(Array.isArray(arg)){items=arg;}
+    else if(arg&&typeof arg==='object'){
+      items=arg.items;email=arg.email||'';customerName=arg.name||arg.customerName||'';
+      successUrl=arg.successUrl;cancelUrl=arg.cancelUrl;currency=arg.currency;
+    }
+    if(!Array.isArray(items)||items.length===0){alert('No items in cart.');return Promise.reject('no_items');}
+    var cleanItems=[];var totalCents=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];if(!it||typeof it!=='object'){alert('Invalid item at position '+i);return Promise.reject('bad_item');}
+      var nm=typeof it.name==='string'?it.name.trim():'';
+      if(!nm){alert('Item '+(i+1)+' is missing a name.');return Promise.reject('no_name');}
+      var amt=typeof it.amountCents==='number'?it.amountCents:(typeof it.amount==='number'?Math.round(it.amount*100):NaN);
+      if(!isFinite(amt)||amt<1){alert('Item "'+nm+'" needs a valid amount in cents.');return Promise.reject('bad_amount');}
+      var qty=(typeof it.quantity==='number'&&it.quantity>0)?Math.floor(it.quantity):1;
+      cleanItems.push({name:nm,description:it.description||'',amountCents:amt,quantity:qty});
+      totalCents+=amt*qty;
+    }
+    if(totalCents<50){alert('Cart total must be at least $0.50');return Promise.reject('total_too_low');}
+    if(!email)email=findCartEmail();
+    if(!customerName)customerName=findCartName();
+    var cartPhone=findCartPhone();
+    if(!email){var p=window.prompt('Enter your email for the receipt:','');if(p&&p.indexOf('@')>-1){email=p.trim();}else{alert('An email address is required to complete checkout.');return Promise.reject('no_email');}}
+    var successBase=window.location.href.split('?')[0];
+    var body={email:email,name:customerName,items:cleanItems,locale:(document.documentElement.lang||navigator.language||'en')};
+    if(currency)body.currency=currency;
+    if(cartPhone)body.phone=cartPhone;
+    body.successUrl=successUrl||(successBase+'?cart=success&email='+encodeURIComponent(email)+'&session_id={CHECKOUT_SESSION_ID}');
+    body.cancelUrl=cancelUrl||(successBase+'?cart=cancelled');
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/cart/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process checkout');throw new Error(d.error);}
+    });
+  };
+  try{Object.defineProperty(window,'__processCart',{value:__realCart,writable:false,configurable:false});}catch(e){window.__processCart=__realCart;}
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('cart')==='success'){
+      var sidC=urlParams.get('session_id');
+      if(sidC){try{fetch(apiBase+'/api/landing-pages/public/'+slug+'/checkout/confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:sidC})}).catch(function(){});}catch(e){}}
+      if(document.getElementById('payment-success-overlay')||document.getElementById('donation-success-overlay')||document.getElementById('cart-success-overlay'))return;
+      var overlay=document.createElement('div');overlay.id='cart-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+      var subTxt=successSubtext||'Thank you for your order.';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;background:color-mix(in srgb,'+successBtnColor+' 12%,white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="'+successBtnColor+'" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Order Confirmed!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">'+esc(subTxt)+'</p><button id="lp-cart-success-btn" style="padding:12px 32px;font-size:16px;font-weight:600;background:'+successBtnColor+';color:white;border:none;border-radius:8px;cursor:pointer;">'+esc(successBtnLabel)+'</button></div>';
+      document.body.appendChild(overlay);
+      var cBtn=document.getElementById('lp-cart-success-btn');
+      if(cBtn){cBtn.addEventListener('click',function(){if(successRedirect){window.location.href=successRedirect;}else{overlay.remove();window.history.replaceState({},'',window.location.pathname);}});}
+    }
+  });
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap"><span>Family and senior medicine in Germantown, Maryland</span><span>Mon to Fri 7:30 AM to 8:00 PM, Sat 9:00 AM to 12:00 PM. Call <a href="tel:+13015401332">(301) 540-1332</a></span></div></div>
+<header class="hdr"><div class="wrap">
+<a class="brand" href="../"><img src="https://app.calldirector.ai/objects/quick-uploads/2059/ec88cfe1ff6b54a7.png" alt="My Med Clinic" width="152" height="54" style="height:54px;width:auto;display:block"><span>Dr. Farzana Ajmal, MD</span></a>
+<button class="menu-t" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="main" id="nav" aria-label="Main"><a href="../">Home</a><a href="../new-patients/">New patients</a><a href="../services/">Services</a><a href="../senior-care/">Senior care</a><a href="../insurance/">Insurance</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav>
+</div></header>
+
+<main id="main">
+<div class="bk-head"><div class="wrap">
+<div class="bk-title"><a class="back" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Home</a><h1>Choose a provider</h1><span class="help">Questions? <a href="tel:+13015401332">(301) 540-1332</a></span></div>
+<div class="filters" role="group" aria-label="Filter appointments">
+<label class="pill" for="fReason"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6v4H9zM5 5h4M15 5h4v16H5V5"/><path d="M9 13h6M12 10v6"/></svg><span class="hp">Reason for visit</span><select id="fReason">
+<option>Sick visit</option><option>Annual or preventive visit</option><option>Physical (sports, camp, DOT)</option><option>Follow-up visit</option><option>Something else</option></select></label>
+<div class="seg" role="group" aria-label="Visit type"><button type="button" data-mode="In-person" aria-pressed="true">In-person</button><button type="button" data-mode="Virtual" aria-pressed="false">Virtual</button></div>
+<span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Germantown, MD</span>
+<div class="week"><button class="arrow" id="prevW" type="button" aria-label="Previous week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="pill" id="range" aria-live="polite"></span><button class="arrow" id="nextW" type="button" aria-label="Next week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+</div>
+</div></div>
+
+<div class="list"><div class="wrap">
+<p class="note"><strong>How it works:</strong> pick a provider, a day and a time. Our front desk confirms your appointment by text or phone, usually within one business day. <strong>Existing patients</strong>, please call <a href="tel:+13015401332">(301) 540-1332</a> to schedule.</p>
+<div id="providers"></div>
+</div></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+
+<footer class="foot"><div class="wrap">
+<div><h3>My Med Clinic</h3><p style="margin:0 0 8px">13225 Executive Park Terrace<br>Germantown, MD 20874</p><p style="margin:0">Phone <a href="tel:+13015401332">(301) 540-1332</a></p></div>
+<div><h3>Hours</h3><ul><li>Monday to Friday, 7:30 AM to 8:00 PM</li><li>Saturday, 9:00 AM to 12:00 PM</li><li>Sunday, closed</li></ul></div>
+<div><h3>Pages</h3><ul><li><a href="../">Home</a></li><li><a href="../services/">Services</a></li><li><a href="../insurance/">Insurance</a></li><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../new-patients/">New patients</a></li></ul></div>
+<div class="fine"><span class="emerg">In a medical emergency, call 911 or go to the nearest emergency room.</span><span>&copy; <span data-year></span> My Med Clinic PA</span><span class="credit">Website by <a href="https://calldirector.ai" target="_blank" rel="noopener">CallDirector AI</a></span></div>
+</div></footer>
+<div class="callbar"><a class="btn btn-p" href="tel:+13015401332">Call now</a><a class="btn btn-o" href="../">Home</a></div>
+<div class="cd-bubble" id="cdBubble" hidden><button class="x" type="button" aria-label="Dismiss">&times;</button><b>Need help choosing?</b><span>Ask Nora which visit type fits, or about insurance.</span></div>
+<script src="https://app.calldirector.ai/widget.js" data-widget="79494550" async></script>
+
+<script>
+(function(){
+/* Providers: add a provider by adding an entry here (photo is optional). */
+var PROVIDERS=[
+  {name:'Farzana Ajmal, MD', role:'Family Medicine and Geriatric Medicine, board certified in both', initials:'FA', photo:'',
+   interests:'Preventive care, chronic conditions, senior care, memory concerns', modes:['In-person','Virtual']}
+];
+/* Request times follow clinic hours (Eastern Time) until the clinic's calendar is connected. */
+var HOURS={1:[480,1140],2:[480,1140],3:[480,1140],4:[480,1140],5:[480,1140],6:[540,690]}; // first start, last start (minutes)
+var STEP=30, LEAD=120, WEEKS=4;
+var ENDPOINT='https://app.calldirector.ai/api/webhooks/flow/9017/d5422742c5d29df79b71085ca76c4f37dda48707d85da3eccb6068f8a945a234';
+
+var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function etNow(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());var g=function(k){return +(p.find(function(x){return x.type===k})||{}).value};return {y:g('year'),m:g('month')-1,d:g('day'),min:(g('hour')%24)*60+g('minute')};}
+var now=etNow(), base=new Date(Date.UTC(now.y,now.m,now.d));
+function dayAt(i){return new Date(base.getTime()+i*864e5);}
+function fmtT(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+' '+ap;}
+function slots(i){var d=dayAt(i),w=d.getUTCDay(),h=HOURS[w];if(!h)return[];var out=[];for(var m=h[0];m<=h[1];m+=STEP){if(i===0&&m<now.min+LEAD)continue;out.push(m);}return out;}
+
+var qs={};try{new URLSearchParams(location.search).forEach(function(v,k){qs[k]=v});}catch(e){}
+var state={week:0,mode:'In-person',reason:'Sick visit',open:null};
+var rs=document.getElementById('fReason');
+if(qs.reason){var r=qs.reason.toLowerCase();[].forEach.call(rs.options,function(o){if(r.indexOf(o.text.toLowerCase().split(' (')[0])===0||o.text.toLowerCase()===r)state.reason=o.text;});}
+if(qs.mode&&/virtual/i.test(qs.mode))state.mode='Virtual';
+rs.value=state.reason;
+rs.addEventListener('change',function(){state.reason=rs.value;});
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){state.mode=b.dataset.mode;state.open=null;render();});});
+document.getElementById('prevW').addEventListener('click',function(){if(state.week>0){state.week--;state.open=null;render();}});
+document.getElementById('nextW').addEventListener('click',function(){if(state.week<WEEKS-1){state.week++;state.open=null;render();}});
+
+function render(){
+  document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===state.mode);});
+  var s=state.week*7, a=dayAt(s), z=dayAt(s+6);
+  document.getElementById('range').textContent=DOW[a.getUTCDay()]+', '+MON[a.getUTCMonth()]+' '+a.getUTCDate()+' to '+DOW[z.getUTCDay()]+', '+MON[z.getUTCMonth()]+' '+z.getUTCDate();
+  document.getElementById('prevW').disabled=state.week===0;
+  document.getElementById('nextW').disabled=state.week>=WEEKS-1;
+  var box=document.getElementById('providers');box.innerHTML='';
+  PROVIDERS.filter(function(p){return p.modes.indexOf(state.mode)>-1;}).forEach(function(p,pi){
+    var card=document.createElement('article');card.className='prov';
+    var soon=-1;for(var i=s;i<s+7;i++){if(slots(i).length){soon=i;break;}}
+    var html='<div class="prov-top"><div class="avatar">'+(p.photo?'<img src="'+p.photo+'" alt="">':p.initials)+'</div><div><h2>'+p.name+'</h2><p class="role">'+p.role+'</p>'+
+      '<a class="loc-chip" href="https://www.google.com/maps/search/?api=1&query=My+Med+Clinic+13225+Executive+Park+Terrace+Germantown+MD+20874" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M12 5v6"/></svg>'+(state.mode==='Virtual'?'Video visit from home':'My Med Clinic, Germantown')+'</a></div>'+
+      '<div class="meta"><b>Clinical interests</b>'+p.interests+'</div></div><div class="days" role="list">';
+    for(var i=s;i<s+7;i++){var d=dayAt(i),n=slots(i).length,lab=i===0?'Today':i===1?'Tomorrow':DOWL[d.getUTCDay()];
+      html+='<button type="button" role="listitem" class="day'+(n?' has':'')+'" data-day="'+i+'"'+(n?' aria-expanded="'+(state.open&&state.open.p===pi&&state.open.d===i)+'"':' disabled')+' aria-label="'+lab+', '+MON[d.getUTCMonth()]+' '+d.getUTCDate()+(n?', '+n+' times available':', no times')+'"><span class="dw">'+lab+'</span><span class="dd">'+MON[d.getUTCMonth()]+' '+d.getUTCDate()+'</span><span class="dn">'+(n?n+' times':'No times')+'</span>'+(i===soon?'<span class="soon">Soonest</span>':'')+'</button>';}
+    html+='</div><div class="slots" hidden></div>';
+    card.innerHTML=html;box.appendChild(card);
+    card.querySelectorAll('.day.has').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.day;state.open=(state.open&&state.open.p===pi&&state.open.d===i)?null:{p:pi,d:i};render();var o=document.querySelector('.slots:not([hidden])');if(o)o.scrollIntoView({block:'nearest',behavior:'smooth'});});});
+    if(state.open&&state.open.p===pi)showSlots(card,p,state.open.d);
+  });
+}
+function showSlots(card,p,i){
+  var box=card.querySelector('.slots'),d=dayAt(i),list=slots(i);box.hidden=false;
+  var groups=[['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]],h='<h3>'+DOWL[d.getUTCDay()]+', '+MON[d.getUTCMonth()]+' '+d.getUTCDate()+'</h3>';
+  groups.forEach(function(g){var t=list.filter(function(m){return m>=g[1]&&m<g[2];});if(!t.length)return;h+='<p class="grp">'+g[0]+'</p><div class="times">'+t.map(function(m){return '<button type="button" class="time" data-m="'+m+'">'+fmtT(m)+'</button>';}).join('')+'</div>';});
+  box.innerHTML=h||'<p class="empty">No times left this day.</p>';
+  box.querySelectorAll('.time').forEach(function(b){b.addEventListener('click',function(e){openBook(p,i,+b.dataset.m,e);});});
+}
+
+/* booking dialog */
+var dlg=document.getElementById('dlg'),body=document.getElementById('dlgBody'),openedAt=0,resetT=null;
+function closeDlg(){clearTimeout(resetT);if(dlg.open)dlg.close();body.innerHTML='';}
+dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg();});
+dlg.addEventListener('close',function(){body.innerHTML='';});
+function openBook(p,i,m,ev){
+  if(navigator.webdriver){alert('Please call (301) 540-1332 to schedule.');return;}
+  if(ev&&!ev.isTrusted)return;
+  var d=dayAt(i),when=DOWL[d.getUTCDay()]+', '+MON[d.getUTCMonth()]+' '+d.getUTCDate()+' at '+fmtT(m);
+  body.innerHTML='<div class="dlg-h"><h2 id="dlgTitle">Request this appointment</h2><button class="x" type="button" aria-label="Close">&times;</button></div>'+
+  '<div class="sum"><div><span>Provider</span><span>'+p.name+'</span></div><div><span>When</span><span>'+when+'</span></div><div><span>Visit</span><span>'+state.mode+'</span></div><div><span>Reason</span><span>'+state.reason+'</span></div></div>'+
+  '<form id="bk" novalidate><div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>'+
+  '<div class="field"><label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" required maxlength="80"></div>'+
+  '<div class="grid2"><div class="field"><label for="ph">Mobile phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20"></div>'+
+  '<div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required maxlength="120"></div></div>'+
+  '<div class="field"><label for="pt">I am</label><select id="pt" name="patient_type"><option>A new patient</option><option>Scheduling for a family member</option></select></div>'+
+  '<label class="consent"><input type="checkbox" name="sms_ok" value="yes" checked> <span>Text me to confirm this appointment <small>(message and data rates may apply, reply STOP to opt out)</small></span></label>'+
+  '<p class="privacy">For your privacy, please do not include health details here. We use your details only to confirm this appointment.</p>'+
+  '<button class="btn btn-p" type="submit" id="sb" style="width:100%">Request '+fmtT(m)+'</button><p class="err" id="err" role="alert"></p></form>';
+  body.querySelector('.x').addEventListener('click',closeDlg);
+  dlg.showModal();openedAt=Date.now();body.querySelector('#fn').focus();
+  var f=body.querySelector('#bk');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var err=f.querySelector('#err'),sb=f.querySelector('#sb');err.textContent='';
+    var x=Object.fromEntries(new FormData(f).entries());
+    var done=function(){
+      var first=(x.name||'').trim().split(/\s+/)[0]||'';
+      body.innerHTML='<div class="done" role="status"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div><h2 id="dlgTitle">Request received'+(first?', '+first:'')+'</h2>'+
+      '<p>We have your request for <strong>'+when+'</strong> with '+p.name+' ('+state.mode.toLowerCase()+').</p><p>Our front desk will confirm by '+(x.sms_ok?'text':'phone')+', usually within one business day. Need us sooner? Call <a href="tel:+13015401332">(301) 540-1332</a>.</p>'+
+      '<button class="btn btn-p" type="button" id="okb">Done</button></div>';
+      body.querySelector('#okb').addEventListener('click',closeDlg);
+      state.open=null;render();resetT=setTimeout(closeDlg,20000);
+    };
+    if(x.website){done();return;}
+    if(Date.now()-openedAt<3000){err.textContent='Please take a moment to check your details, then send again.';return;}
+    if(!x.name||x.name.trim().length<2||/(https?:|www\.|<)/i.test(x.name)){err.textContent='Enter your full name.';f.fn.focus();return;}
+    var dg=(x.phone||'').replace(/\D/g,'');if(dg.length===11&&dg[0]==='1')dg=dg.slice(1);
+    if(dg.length!==10){err.textContent='Enter a 10-digit mobile number.';f.ph.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.email||'')){err.textContent='Enter a valid email address.';f.em.focus();return;}
+    sb.disabled=true;sb.textContent='Sending...';
+    var detail='Requested '+when+' - '+state.mode+' - '+state.reason+' - with '+p.name;
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactName:x.name.trim(),contactPhone:'+1'+dg,contactEmail:x.email.trim(),data:{requester_name:x.name.trim(),requester_email:x.email.trim(),patient_type:(x.patient_type==='A new patient'?'New patient':'Family member scheduling')+' - '+state.reason,best_time:detail,requested_time:when,visit_mode:state.mode,visit_reason:state.reason,provider:p.name,sms_ok:x.sms_ok?'yes':'no',source:'website booking page'}})})
+      .then(function(r){if(!r.ok)throw 0;done();})
+      .catch(function(){sb.disabled=false;sb.textContent='Request '+fmtT(m);err.innerHTML='Your request did not go through. Call us at <a href="tel:+13015401332">(301) 540-1332</a> or try again.';});
+  });
+}
+render();
+window.addEventListener('pageshow',function(e){if(e.persisted){closeDlg();state.open=null;render();}});
+})();
+</script>
+<script>
+(function(){
+  var t=document.querySelector('.menu-t'),n=document.getElementById('nav');
+  if(t)t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
+  var b=document.getElementById('cdBubble');if(!b)return;var dis=false;try{dis=sessionStorage.getItem('mmcBubble')==='x'}catch(e){}
+  function hide(){b.classList.remove('show');setTimeout(function(){b.hidden=true},350);}
+  function launcher(){var s=['[id^="ultra-fast-widget-bubble"]','[id*="widget-button"]','[class*="widget-launcher"]','[aria-label*="chat" i]'];for(var i=0;i<s.length;i++){var el=document.querySelector(s[i]);if(el&&!el.closest('.cd-bubble'))return el;}return null;}
+  b.querySelector('.x').addEventListener('click',function(e){e.stopPropagation();dis=true;try{sessionStorage.setItem('mmcBubble','x')}catch(e){}hide();});
+  b.addEventListener('click',function(){var l=launcher();hide();if(l)l.click();});
+  setTimeout(function(){if(dis)return;b.hidden=false;requestAnimationFrame(function(){b.classList.add('show')});setTimeout(hide,15000);},2500);
+})();
+</script>
+<script id="cd-links">(function(){if(location.hostname.indexOf('calldirector.ai')<0)return;var M={'':'HqrtiSJaPs','services':'xSN6Capwt','senior-care':'NdpjrU','insurance':'krLX5FC','about':'d6dJKEz3X6','contact':'bPZivtc','new-patients':'HTLyYWBZmS'};document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(https?:|tel:|mailto:|#)/.test(h))return;var m=h.replace(/^(\.\.\/)+/,'').match(/^([a-z-]*)\/?(#.*)?$/);if(!m||!(m[1] in M))return;a.setAttribute('href','/p/'+M[m[1]]+(m[2]||''));});})();</script>
+</body></html>
