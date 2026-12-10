@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://calldirectorai.github.io/my-med-clinic-home/senior-care/</loc>
+    <lastmod>2026-12-10T19:10:02.827Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://calldirectorai.github.io/my-med-clinic-home/new-patients/</loc>
     <lastmod>2026-12-10T19:09:55.270Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -28,11 +33,6 @@
   <url>
     <loc>https://calldirectorai.github.io/my-med-clinic-home/</loc>
     <lastmod>2026-12-10T19:09:15.790Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://calldirectorai.github.io/my-med-clinic-home/senior-care/</loc>
-    <lastmod>2026-12-10T19:08:17.648Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
