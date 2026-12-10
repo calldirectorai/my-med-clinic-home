@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"My Med Clinic","telephone":"(301) 540-1332","medicalSpecialty":["FamilyPractice","Geriatric"],"address":{"@type":"PostalAddress","streetAddress":"13225 Executive Park Terrace","addressLocality":"Germantown","addressRegion":"MD","postalCode":"20874","addressCountry":"US"},"openingHours":"Mo-Fr 09:30-17:00"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"My Med Clinic","telephone":"(301) 540-1332","medicalSpecialty":["FamilyPractice","Geriatric"],"address":{"@type":"PostalAddress","streetAddress":"13225 Executive Park Terrace","addressLocality":"Germantown","addressRegion":"MD","postalCode":"20874","addressCountry":"US"},"openingHours":["Mo-Fr 07:30-20:00","Sa 09:00-12:00"]}</script>
 
 
 <!-- SEO Meta Tags -->
@@ -317,7 +317,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="notice" id="mmcNotice" role="region" aria-label="Announcement"><div class="wrap"><p><strong>New patients:</strong> book online, then complete your forms and check in before your visit. <a href="../new-patients/">See how it works</a></p><button type="button" aria-label="Dismiss announcement">&times;</button></div></div>
-<div class="top"><div class="wrap"><span class="hide-sm">Family and senior medicine in Germantown, Maryland</span><span><span class="hide-sm">Mon to Fri, 9:30 AM to 5:00 PM. </span>Call <a href="tel:+13015401332">(301) 540-1332</a></span></div></div>
+<div class="top"><div class="wrap"><span class="hide-sm">Family and senior medicine in Germantown, Maryland</span><span><span class="hide-sm">Mon to Fri 7:30 AM to 8:00 PM, Sat 9:00 AM to 12:00 PM. </span>Call <a href="tel:+13015401332">(301) 540-1332</a></span></div></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="../"><img src="https://app.calldirector.ai/objects/quick-uploads/2059/ec88cfe1ff6b54a7.png" alt="My Med Clinic" width="152" height="54" style="height:54px;width:auto;display:block"><span>Dr. Farzana Ajmal, MD</span></a>
 <button class="menu-t" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -330,7 +330,7 @@
 <section><div class="wrap two" style="align-items:start">
 <div class="formcard" id="request">
 <h2 style="font-size:1.8rem">Request an appointment</h2>
-<p style="color:var(--muted);font-size:1rem">Tell us how to reach you and when works best. Our front desk will call you back during office hours to confirm a time.</p>
+<p style="color:var(--muted);font-size:1rem">Tell us how to reach you and when works best. Our front desk will call you back during clinic hours to confirm a time.</p>
 <button class="btn btn-gold" id="openReq" type="button" aria-expanded="false" aria-controls="reqPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Start my request</button>
 <p class="gate" id="gateMsg" role="status"></p>
 <p class="thanks" id="thanks" role="status" hidden>Thank you. Your request was sent, and our front desk will call you during office hours to confirm a time.</p>
@@ -345,7 +345,8 @@
   '<div class="field"><label for="ph">Phone number</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20"></div></div>'+
   '<div class="grid2"><div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required maxlength="120"></div>'+
   '<div class="field"><label for="pt">I am a</label><select id="pt" name="patient_type" required><option value="">Choose one</option><option>New patient</option><option>Current patient</option><option>Family member scheduling for someone</option></select></div></div>'+
-  '<div class="field"><label for="bt">Best time to call you back</label><select id="bt" name="best_time"><option>Any time during office hours</option><option>Morning</option><option>Afternoon</option></select></div>'+
+  '<div class="field"><label for="rt">Visit type / reason</label><select id="rt" name="reason"><option value="">Choose one</option><option>Sick visit</option><option>Follow-up</option><option>Annual physical</option><option>Medication refill</option><option>New patient visit</option><option>Other</option></select></div>'+
+  '<div class="field"><label for="bt">Best time to call you back</label><select id="bt" name="best_time"><option>Any time during clinic hours</option><option>Morning</option><option>Afternoon</option></select></div>'+
   '<label class="consent"><input type="checkbox" name="sms_ok" value="yes"> <span>Text me about my appointment request <small>(optional; message and data rates may apply, reply STOP to opt out)</small></span></label>'+
   '<p class="privacy">For your privacy, this form does not ask about your health. Our front desk will talk through your needs when we call. We use your details only to contact you about this request.</p>'+
   '<button class="btn btn-p" type="submit" id="sendbtn">Send my request</button>'+
@@ -392,9 +393,10 @@
       if(digits.length!==10){ err.textContent='Enter a 10-digit phone number so we can call you back.'; f.ph.focus(); return; }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email||'')){ err.textContent='Enter a valid email address.'; f.em.focus(); return; }
       if(!d.patient_type){ err.textContent='Choose whether you are a new or current patient.'; f.pt.focus(); return; }
+      if(d.reason && d.reason==='Other' && !d.notes){ d.notes='Visit type: '+(d.reason_text||''); }
       if(linkRe.test(d.name)){ err.textContent='Links are not allowed in this form.'; return; }
       sb.disabled=true; sb.textContent='Sending...';
-      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactName:d.name.trim(),contactPhone:'+1'+digits,contactEmail:d.email.trim(),data:{requester_name:d.name.trim(),requester_email:d.email.trim(),patient_type:d.patient_type,best_time:d.best_time,sms_ok:d.sms_ok?'yes':'no',source:'website request form'}})})
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactName:d.name.trim(),contactPhone:'+1'+digits,contactEmail:d.email.trim(),data:{requester_name:d.name.trim(),requester_email:d.email.trim(),patient_type:d.patient_type,visit_reason:d.reason,best_time:d.best_time,sms_ok:d.sms_ok?'yes':'no',source:'website request form'}})})
         .then(function(r){ if(!r.ok) throw 0; finish(); })
         .catch(function(){ sb.disabled=false; sb.textContent='Send my request'; err.innerHTML='Your request did not go through. Call us at <a href="tel:+13015401332">(301) 540-1332</a> or try again.'; });
     });
@@ -405,13 +407,15 @@
 <div>
 <aside class="today" aria-labelledby="today-h">
 <h2 id="today-h">Today at the clinic</h2>
-<div class="status"><span class="dot" id="dot"></span><span id="status">Open weekdays 9:30 to 5:00</span></div>
+<div class="status"><span class="dot" id="dot"></span><span id="status">Open weekdays 7:30 AM to 8:00 PM and Saturdays 9:00 AM to 12:00 PM</span></div>
 <div class="status-sub" id="status-sub">Eastern Time</div>
 <ul class="hours" id="hours">
-<li data-d="1 2 3 4 5"><span>Monday to Friday</span><span>9:30 AM to 5:00 PM</span></li>
-<li data-d="6 0"><span>Saturday and Sunday</span><span>Closed</span></li>
+<li data-d="1 2 3 4 5"><span>Monday to Friday</span><span>7:30 AM to 8:00 PM</span></li>
+<li data-d="6"><span>Saturday</span><span>9:00 AM to 12:00 PM</span></li>
+<li data-d="0"><span>Sunday</span><span>Closed</span></li>
 </ul>
 <div class="addr">13225 Executive Park Terrace<br>Germantown, MD 20874</div>
+<p class="privacy" style="margin-top:10px;color:#C9DBD4">Extended clinic hours, as needed. Please call ahead.</p>
 <div class="acts"><a class="btn btn-call" href="tel:+13015401332"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call us</a><a class="btn btn-dir" href="https://www.google.com/maps/search/?api=1&query=My+Med+Clinic+13225+Executive+Park+Terrace+Germantown+MD+20874" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a></div>
 </aside>
 <script>
@@ -421,15 +425,15 @@
   var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}, d=map[g('weekday')], m=(+g('hour')%24)*60+(+g('minute'));
   var li=document.querySelector('#hours li[data-d~="'+d+'"]'); if(li) li.classList.add('is-today');
   var s=document.getElementById('status'), sub=document.getElementById('status-sub'), dot=document.getElementById('dot');
-  var wk=d>=1&&d<=5, open=570, close=1020;
-  if(wk&&m>=open&&m<close){ s.textContent='Open now until 5:00 PM'; var left=close-m; sub.textContent=left<=60?'Closing in '+left+' minutes. Call before then to reach the front desk.':'Call and our front desk will help you.'; }
+  var wk=d>=1&&d<=5, sat=d===6, sun=d===0, open1=450, close1=1200, open2=540, close2=720;
+  if((wk&&m>=open1&&m<close1)||(sat&&m>=open2&&m<close2)){ s.textContent='Open now'; var nextClose=(wk?close1:close2), left=nextClose-m; sub.textContent=left<=60?'Closing in '+left+' minutes. Call before then to reach the front desk.':'Call and our front desk will help you.'; }
   else { dot.classList.add('off');
-    var next = (wk&&m<open)?'today at 9:30 AM':(d===5||d===6)?'Monday at 9:30 AM':(d===0)?'Monday at 9:30 AM':'tomorrow at 9:30 AM';
+    var next = (wk&&m<open1)?'today at 7:30 AM':(sat&&m<open2)?'today at 9:00 AM':(sun||sat)?'Monday at 7:30 AM':d===5?'Saturday at 9:00 AM':'tomorrow at 7:30 AM';
     s.textContent='Closed now'; sub.textContent='We open '+next+'. You can request an appointment online any time.'; }
 })();
 </script>
 
-<p class="note" style="margin-top:22px"><strong>Prescription refills and test results:</strong> please call the office during business hours.<br><strong>Emergencies:</strong> call 911 or go to the nearest emergency room.</p>
+<p class="note" style="margin-top:22px"><strong>Prescription refills:</strong> please call the office during business hours.<br><strong>Emergencies:</strong> call 911 or go to the nearest emergency room.</p>
 </div>
 </div></section>
 <section><div class="wrap loc">
@@ -438,7 +442,7 @@
 <dl class="facts">
 <dt>Address</dt><dd>13225 Executive Park Terrace<br>Germantown, MD 20874</dd>
 <dt>Phone</dt><dd><a href="tel:+13015401332">(301) 540-1332</a></dd>
-<dt>Hours</dt><dd>Monday to Friday, 9:30 AM to 5:00 PM<br>Closed Saturday and Sunday</dd>
+<dt>Hours</dt><dd>Monday to Friday, 7:30 AM to 8:00 PM<br>Saturday, 9:00 AM to 12:00 PM<br>Sunday, closed<br>Extended clinic hours, as needed. Please call ahead.</dd>
 </dl>
 <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&query=My+Med+Clinic+13225+Executive+Park+Terrace+Germantown+MD+20874" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Get directions</a>
 </div>
@@ -447,7 +451,7 @@
 </main>
 <footer class="foot"><div class="wrap">
 <div><h3>My Med Clinic</h3><p style="margin:0 0 8px">13225 Executive Park Terrace<br>Germantown, MD 20874</p><p style="margin:0">Phone <a href="tel:+13015401332">(301) 540-1332</a></p><p class="social" style="margin:14px 0 0"><a href="https://www.facebook.com/profile.php?id=61597315886452" target="_blank" rel="noopener" aria-label="My Med Clinic on Facebook" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>Follow us on Facebook</a></p></div>
-<div><h3>Patients</h3><ul><li><a data-link="book" href="../new-patients/">Book an appointment</a></li><li><a data-link="portal" href="../new-patients/#portal">Patient portal</a></li><li><a data-link="pay" href="../new-patients/#pay">Pay a bill</a></li><li><a href="../new-patients/#resources">Forms and records</a></li></ul><h3 style="margin-top:18px">Hours</h3><ul><li>Monday to Friday, 9:30 AM to 5:00 PM</li><li>Saturday and Sunday, closed</li></ul></div>
+<div><h3>Patients</h3><ul><li><a data-link="book" href="../new-patients/">Book an appointment</a></li><li><a data-link="portal" href="../new-patients/#portal">Patient portal</a></li><li><a data-link="pay" href="../new-patients/#pay">Pay a bill</a></li><li><a href="../new-patients/#resources">Forms and records</a></li></ul><h3 style="margin-top:18px">Hours</h3><ul><li>Monday to Friday, 7:30 AM to 8:00 PM</li><li>Saturday, 9:00 AM to 12:00 PM</li><li>Sunday, closed</li></ul></div>
 <div><h3>Pages</h3><ul><li><a href="../">Home</a></li><li><a href="../services/">Services</a></li><li><a href="../senior-care/">Senior care</a></li><li><a href="../insurance/">Insurance</a></li><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../new-patients/">New patients</a></li></ul></div>
 <div class="fine"><span class="emerg">In a medical emergency, call 911 or go to the nearest emergency room.</span><span>&copy; <span data-year></span> My Med Clinic PA</span><span class="credit">Website by <a href="https://calldirector.ai" target="_blank" rel="noopener">CallDirector AI</a></span></div>
 </div></footer>
@@ -477,6 +481,63 @@
   var t=document.querySelector('.menu-t'),n=document.getElementById('nav');
   if(t)t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)});
   document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
+})();
+</script>
+<script>
+(function(){
+  var reason;
+  try{
+    reason=new URLSearchParams(location.search).get('reason');
+  }catch(e){}
+  if(!reason) return;
+  reason=reason.trim();
+  if(!reason) return;
+  var target=document.getElementById('request');
+  if(!target) return;
+  function norm(s){ return String(s).toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim(); }
+  function matchScore(optText){
+    var r=norm(reason), t=norm(optText);
+    if(r===t) return Infinity;
+    if(!r || !t) return 0;
+    if((' '+r+' ').includes(' '+t+' ') || (' '+t+' ').includes(' '+r+' '))
+      return Math.min(r.length,t.length)/Math.max(r.length,t.length);
+    return 0;
+  }
+  function apply(){
+    var form=document.getElementById('req');
+    if(!form) return false;
+    var patientType=document.querySelector('select[name="patient_type"]');
+    if(patientType){
+      for(var j=0;j<patientType.options.length;j++){
+        if(/new/i.test(patientType.options[j].text)){ patientType.selectedIndex=j; break; }
+      }
+    }
+    var sel=form.querySelector('select[name="reason"]');
+    if(sel){
+      var best=0;
+      for(var i=0;i<sel.options.length;i++){
+        if(!sel.options[i].value) continue;
+        var score=matchScore(sel.options[i].text);
+        if(score>best){ sel.selectedIndex=i; best=score; }
+      }
+      if(!best){
+        var opt=document.createElement('option');
+        opt.textContent=reason;
+        opt.value=reason;
+        sel.appendChild(opt);
+        sel.value=reason;
+      }
+    }else{
+      var ta=form.querySelector('textarea[name="notes"],textarea[name="message"]');
+      if(ta && !ta.value) ta.value='Visit type: '+reason;
+    }
+    return true;
+  }
+  if(!apply()){
+    var observer=new MutationObserver(function(){ if(apply()) observer.disconnect(); });
+    observer.observe(target,{childList:true,subtree:true});
+  }
+  target.scrollIntoView({block:'start'});
 })();
 </script>
 <script id="mmc-links">
