@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://mymedclinicgermantown.us/insurance/</loc>
+    <lastmod>2026-12-15T15:20:40.876Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://mymedclinicgermantown.us/contact/</loc>
     <lastmod>2026-12-15T15:20:33.660Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -38,11 +43,6 @@
   <url>
     <loc>https://mymedclinicgermantown.us/new-patients/</loc>
     <lastmod>2026-12-15T15:03:01.699Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://mymedclinicgermantown.us/insurance/</loc>
-    <lastmod>2026-12-15T15:02:45.879Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
