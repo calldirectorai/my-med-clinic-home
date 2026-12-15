@@ -433,7 +433,7 @@ function openBook(p,i,m,ev){
   '<div class="grid2"><div class="field"><label for="ph">Mobile phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20"></div>'+
   '<div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required maxlength="120"></div></div>'+
   '<div class="field"><label for="pt">I am</label><select id="pt" name="patient_type"><option>A new patient</option><option>Scheduling for a family member</option></select></div>'+
-  '<label class="consent"><input type="checkbox" name="sms_ok" value="yes" checked> <span>Text me to confirm this appointment <small>(message and data rates may apply, reply STOP to opt out)</small></span></label>'+
+  '<label class="consent"><input type="checkbox" name="sms_ok" value="yes"> <span>Text me about this appointment (optional) <small>(message and data rates may apply, reply STOP to opt out)</small></span></label>'+
   '<p class="privacy">For your privacy, please do not include health details here. We use your details only to confirm this appointment.</p>'+
   '<button class="btn btn-p" type="submit" id="sb" style="width:100%">Request '+fmtT(m)+'</button><p class="err" id="err" role="alert"></p></form>';
   body.querySelector('.x').addEventListener('click',closeDlg);
