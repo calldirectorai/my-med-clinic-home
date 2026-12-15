@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://calldirectorai.github.io/my-med-clinic-home/new-patients/</loc>
+    <lastmod>2026-12-15T15:03:01.699Z</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://calldirectorai.github.io/my-med-clinic-home/mental-health/</loc>
     <lastmod>2026-12-15T15:02:53.788Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -28,11 +33,6 @@
   <url>
     <loc>https://calldirectorai.github.io/my-med-clinic-home/</loc>
     <lastmod>2026-12-15T15:02:15.092Z</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://calldirectorai.github.io/my-med-clinic-home/new-patients/</loc>
-    <lastmod>2026-12-15T15:01:51.528Z</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
