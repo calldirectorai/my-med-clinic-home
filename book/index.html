@@ -7,7 +7,8 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mymedclinicgermantown.us/book/">
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -327,7 +328,7 @@
 <div class="bk-title"><a class="back" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Home</a><h1>Choose a provider</h1><span class="help">Questions? <a href="tel:+13015401332">(301) 540-1332</a></span></div>
 <div class="filters" role="group" aria-label="Filter appointments">
 <label class="pill" for="fReason"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6v4H9zM5 5h4M15 5h4v16H5V5"/><path d="M9 13h6M12 10v6"/></svg><span class="hp">Reason for visit</span><select id="fReason">
-<option>Sick visit</option><option>Annual or preventive visit</option><option>Physical (sports, camp, DOT)</option><option>Follow-up visit</option><option>Something else</option></select></label>
+<option>Sick visit</option><option>Annual or preventive visit</option><option>Physical (sports, camp, DOT)</option><option>Follow-up visit</option><option>Mental health visit</option><option>Something else</option></select></label>
 <div class="seg" role="group" aria-label="Visit type"><button type="button" data-mode="In-person" aria-pressed="true">In-person</button><button type="button" data-mode="Virtual" aria-pressed="false">Virtual</button></div>
 <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Germantown, MD</span>
 <div class="week"><button class="arrow" id="prevW" type="button" aria-label="Previous week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><span class="pill" id="range" aria-live="polite"></span><button class="arrow" id="nextW" type="button" aria-label="Next week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -345,7 +346,7 @@
 <footer class="foot"><div class="wrap">
 <div><h3>My Med Clinic</h3><p style="margin:0 0 8px">13225 Executive Park Terrace<br>Germantown, MD 20874</p><p style="margin:0">Phone <a href="tel:+13015401332">(301) 540-1332</a></p></div>
 <div><h3>Hours</h3><ul><li>Monday to Friday, 7:30 AM to 8:00 PM</li><li>Saturday, 9:00 AM to 12:00 PM</li><li>Sunday, closed</li></ul></div>
-<div><h3>Pages</h3><ul><li><a href="../">Home</a></li><li><a href="../services/">Services</a></li><li><a href="../insurance/">Insurance</a></li><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../new-patients/">New patients</a></li></ul></div>
+<div><h3>Pages</h3><ul><li><a href="../">Home</a></li><li><a href="../services/">Services</a></li><li><a href="../mental-health/">Mental health</a></li><li><a href="../insurance/">Insurance</a></li><li><a href="../about/">About</a></li><li><a href="../contact/">Contact</a></li><li><a href="../new-patients/">New patients</a></li></ul></div>
 <div class="fine"><span class="emerg">In a medical emergency, call 911 or go to the nearest emergency room.</span><span>&copy; <span data-year></span> My Med Clinic PA</span><span class="credit">Website by <a href="https://calldirector.ai" target="_blank" rel="noopener">CallDirector AI</a></span></div>
 </div></footer>
 <div class="callbar"><a class="btn btn-p" href="tel:+13015401332">Call now</a><a class="btn btn-o" href="../">Home</a></div>
@@ -356,8 +357,10 @@
 (function(){
 /* Providers: add a provider by adding an entry here (photo is optional). */
 var PROVIDERS=[
-  {name:'Farzana Ajmal, MD', role:'Family Medicine and Geriatric Medicine, board certified in both', initials:'FA', photo:'https://app.calldirector.ai/objects/quick-uploads/2059/bbc44507ec7e6752.jpg',
-   interests:'Preventive care, chronic conditions, senior care, memory concerns', modes:['In-person','Virtual']}
+  {key:'ajmal', name:'Farzana Ajmal, MD', role:'Family Medicine and Geriatric Medicine, board certified in both', initials:'FA', photo:'https://app.calldirector.ai/objects/quick-uploads/2059/bbc44507ec7e6752.jpg',
+   interests:'Preventive care, chronic conditions, senior care, memory concerns', modes:['In-person','Virtual']},
+  {key:'soumya', name:'Soumya Mannoor Punnoose, PMHNP-BC', role:'Board-certified Psychiatric Mental Health Nurse Practitioner', initials:'SP', photo:'https://app.calldirector.ai/objects/quick-uploads/2059/1a041d6bafa958c4.jpg',
+   interests:'Psychiatric evaluation, medication management, all ages', modes:['In-person','Virtual']}
 ];
 /* Request times follow clinic hours (Eastern Time) until the clinic's calendar is connected. */
 var HOURS={1:[480,1140],2:[480,1140],3:[480,1140],4:[480,1140],5:[480,1140],6:[540,690]}; // first start, last start (minutes)
@@ -376,9 +379,11 @@ var qs={};try{new URLSearchParams(location.search).forEach(function(v,k){qs[k]=v
 var state={week:0,mode:'In-person',reason:'Sick visit',open:null};
 var rs=document.getElementById('fReason');
 if(qs.reason){var r=qs.reason.toLowerCase();[].forEach.call(rs.options,function(o){if(r.indexOf(o.text.toLowerCase().split(' (')[0])===0||o.text.toLowerCase()===r)state.reason=o.text;});}
+if(qs.provider==='soumya')state.reason='Mental health visit';
 if(qs.mode&&/virtual/i.test(qs.mode))state.mode='Virtual';
 rs.value=state.reason;
-rs.addEventListener('change',function(){state.reason=rs.value;});
+function forReason(p){var mh=state.reason==='Mental health visit';return p.key==='soumya'?mh:!mh;}
+rs.addEventListener('change',function(){state.reason=rs.value;state.open=null;render();});
 document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){state.mode=b.dataset.mode;state.open=null;render();});});
 document.getElementById('prevW').addEventListener('click',function(){if(state.week>0){state.week--;state.open=null;render();}});
 document.getElementById('nextW').addEventListener('click',function(){if(state.week<WEEKS-1){state.week++;state.open=null;render();}});
@@ -390,7 +395,7 @@ function render(){
   document.getElementById('prevW').disabled=state.week===0;
   document.getElementById('nextW').disabled=state.week>=WEEKS-1;
   var box=document.getElementById('providers');box.innerHTML='';
-  PROVIDERS.filter(function(p){return p.modes.indexOf(state.mode)>-1;}).forEach(function(p,pi){
+  PROVIDERS.filter(function(p){return p.modes.indexOf(state.mode)>-1&&forReason(p);}).forEach(function(p,pi){
     var card=document.createElement('article');card.className='prov';
     var soon=-1;for(var i=s;i<s+7;i++){if(slots(i).length){soon=i;break;}}
     var html='<div class="prov-top"><div class="avatar">'+(p.photo?'<img src="'+p.photo+'" alt="">':p.initials)+'</div><div><h2>'+p.name+'</h2><p class="role">'+p.role+'</p>'+
@@ -420,9 +425,9 @@ dlg.addEventListener('close',function(){body.innerHTML='';});
 function openBook(p,i,m,ev){
   if(navigator.webdriver){alert('Please call (301) 540-1332 to schedule.');return;}
   if(ev&&!ev.isTrusted)return;
-  var d=dayAt(i),when=DOWL[d.getUTCDay()]+', '+MON[d.getUTCMonth()]+' '+d.getUTCDate()+' at '+fmtT(m);
+  var d=dayAt(i),when=DOWL[d.getUTCDay()]+', '+MON[d.getUTCMonth()]+' '+d.getUTCDate()+' at '+fmtT(m),shownReason=p.key==='soumya'?'Appointment':state.reason;
   body.innerHTML='<div class="dlg-h"><h2 id="dlgTitle">Request this appointment</h2><button class="x" type="button" aria-label="Close">&times;</button></div>'+
-  '<div class="sum"><div><span>Provider</span><span>'+p.name+'</span></div><div><span>When</span><span>'+when+'</span></div><div><span>Visit</span><span>'+state.mode+'</span></div><div><span>Reason</span><span>'+state.reason+'</span></div></div>'+
+  '<div class="sum"><div><span>Provider</span><span>'+p.name+'</span></div><div><span>When</span><span>'+when+'</span></div><div><span>Visit</span><span>'+state.mode+'</span></div><div><span>Reason</span><span>'+shownReason+'</span></div></div>'+
   '<form id="bk" novalidate><div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>'+
   '<div class="field"><label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" required maxlength="80"></div>'+
   '<div class="grid2"><div class="field"><label for="ph">Mobile phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20"></div>'+
@@ -452,8 +457,8 @@ function openBook(p,i,m,ev){
     if(dg.length!==10){err.textContent='Enter a 10-digit mobile number.';f.ph.focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.email||'')){err.textContent='Enter a valid email address.';f.em.focus();return;}
     sb.disabled=true;sb.textContent='Sending...';
-    var detail='Requested '+when+' - '+state.mode+' - '+state.reason+' - with '+p.name;
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactName:x.name.trim(),contactPhone:'+1'+dg,contactEmail:x.email.trim(),data:{requester_name:x.name.trim(),requester_email:x.email.trim(),patient_type:(x.patient_type==='A new patient'?'New patient':'Family member scheduling')+' - '+state.reason,best_time:detail,requested_time:when,visit_mode:state.mode,visit_reason:state.reason,provider:p.name,sms_ok:x.sms_ok?'yes':'no',source:'website booking page'}})})
+    var detail='Requested '+when+' - '+state.mode+' - '+shownReason+' - with '+p.name;
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactName:x.name.trim(),contactPhone:'+1'+dg,contactEmail:x.email.trim(),data:{requester_name:x.name.trim(),requester_email:x.email.trim(),patient_type:(x.patient_type==='A new patient'?'New patient':'Family member scheduling')+' - '+shownReason,best_time:detail,requested_time:when,visit_mode:state.mode,visit_reason:shownReason,provider:p.name,sms_ok:x.sms_ok?'yes':'no',source:'website booking page'}})})
       .then(function(r){if(!r.ok)throw 0;done();})
       .catch(function(){sb.disabled=false;sb.textContent='Request '+fmtT(m);err.innerHTML='Your request did not go through. Call us at <a href="tel:+13015401332">(301) 540-1332</a> or try again.';});
   });
