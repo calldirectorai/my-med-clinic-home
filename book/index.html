@@ -362,6 +362,7 @@ var PROVIDERS=[
 ];
 /* Appointments: Monday to Friday, 9:30 AM to 4:00 PM Eastern, 30 minutes each (last one starts 3:30 PM). */
 var HOURS={1:[570,930],2:[570,930],3:[570,930],4:[570,930],5:[570,930]}; // first start, last start (minutes)
+var CLOSED=['12-25','01-01']; // closed every year, month-day
 var STEP=30, LEAD=120, WEEKS=4;
 var ENDPOINT='https://app.calldirector.ai/api/webhooks/flow/9017/d5422742c5d29df79b71085ca76c4f37dda48707d85da3eccb6068f8a945a234';
 
@@ -371,7 +372,7 @@ function etNow(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_Yo
 var now=etNow(), base=new Date(Date.UTC(now.y,now.m,now.d));
 function dayAt(i){return new Date(base.getTime()+i*864e5);}
 function fmtT(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+' '+ap;}
-function slots(i){var d=dayAt(i),w=d.getUTCDay(),h=HOURS[w];if(!h)return[];var out=[];for(var m=h[0];m<=h[1];m+=STEP){if(i===0&&m<now.min+LEAD)continue;out.push(m);}return out;}
+function slots(i){var d=dayAt(i),w=d.getUTCDay(),h=HOURS[w];if(!h||CLOSED.indexOf(d.toISOString().slice(5,10))>-1)return[];var out=[];for(var m=h[0];m<=h[1];m+=STEP){if(i===0&&m<now.min+LEAD)continue;out.push(m);}return out;}
 
 var qs={};try{new URLSearchParams(location.search).forEach(function(v,k){qs[k]=v});}catch(e){}
 var state={week:0,mode:'In-person',reason:'Sick visit',open:null};
