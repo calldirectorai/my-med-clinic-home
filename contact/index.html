@@ -341,7 +341,7 @@
   '<div class="grid2"><div class="field"><label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" required maxlength="80"></div>'+
   '<div class="field"><label for="ph">Phone number</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20"></div></div>'+
   '<div class="grid2"><div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required maxlength="120"></div>'+
-  '<div class="field"><label for="pt">I am a</label><select id="pt" name="patient_type" required><option value="">Choose one</option><option>New patient</option><option>Current patient</option><option>Family member scheduling for someone</option></select></div></div>'+
+  '<div class="field"><label for="pt">I am a</label><select id="pt" name="patient_type" required><option value="">Choose one</option><option>New patient</option><option>Existing patient</option><option>Family member of a new patient</option><option>Family member of an existing patient</option></select></div></div>'+
   '<div class="field"><label for="rt">Visit type / reason</label><select id="rt" name="reason"><option value="">Choose one</option><option>Sick visit</option><option>Follow-up</option><option>Annual physical</option><option>Medication refill</option><option>New patient visit</option><option>Other</option></select></div>'+
   '<div class="field"><label for="bt">Best time to call you back</label><select id="bt" name="best_time"><option>Any time during clinic hours</option><option>Morning</option><option>Afternoon</option></select></div>'+
   '<label class="consent"><input type="checkbox" name="sms_ok" value="yes"> <span>Text me about my appointment request <small>(optional; message and data rates may apply, reply STOP to opt out)</small></span></label>'+
@@ -389,7 +389,7 @@
       var digits=(d.phone||'').replace(/\D/g,''); if(digits.length===11&&digits[0]==='1') digits=digits.slice(1);
       if(digits.length!==10){ err.textContent='Enter a 10-digit phone number so we can call you back.'; f.ph.focus(); return; }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email||'')){ err.textContent='Enter a valid email address.'; f.em.focus(); return; }
-      if(!d.patient_type){ err.textContent='Choose whether you are a new or current patient.'; f.pt.focus(); return; }
+      if(!d.patient_type){ err.textContent='Choose whether the patient is new or existing.'; f.pt.focus(); return; }
       if(d.reason && d.reason==='Other' && !d.notes){ d.notes='Visit type: '+(d.reason_text||''); }
       if(linkRe.test(d.name)){ err.textContent='Links are not allowed in this form.'; return; }
       sb.disabled=true; sb.textContent='Sending...';

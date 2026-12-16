@@ -158,3 +158,14 @@ input:focus,select:focus{border-color:var(--pine);outline:none;box-shadow:0 0 0 
   [id^="ultra-fast-widget-bubble"]{bottom:86px!important}
   .cd-bubble{bottom:160px;right:16px}
 }
+/* new or existing patient */
+[hidden]{display:none!important}
+.gate{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 30px;max-width:760px;margin:10px auto 30px;text-align:center}
+.gate h2{font-size:1.9rem;margin:0 0 6px}.gate p{color:var(--muted);margin:0 0 20px}
+.gate-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gate-g button{display:flex;align-items:center;gap:14px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px;cursor:pointer}
+.gate-g button:hover,.gate-g button:focus-visible{border-color:var(--pine);background:var(--mist)}
+.gate-g svg{width:30px;height:30px;color:var(--pine);flex:none}
+.gate-g b{display:block;font-size:1.12rem}.gate-g small{color:var(--muted);font-size:.95rem}
+.note button{background:none;border:0;padding:4px 6px;font:inherit;font-weight:700;color:var(--pine);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:640px){.gate{padding:24px 16px}.gate-g{grid-template-columns:1fr}.gate h2{font-size:1.55rem}}

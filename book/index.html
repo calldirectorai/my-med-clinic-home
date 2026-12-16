@@ -332,7 +332,14 @@
 </div></div>
 
 <div class="list"><div class="wrap">
-<p class="note"><strong>How it works:</strong> pick a provider, a day and a time. Appointments are 30 minutes, Monday to Friday, 9:30 AM to 4:00 PM. Our front desk confirms your appointment by text or phone, usually within one business day. <strong>Existing patients</strong>, please call <a href="tel:+13015401332">(301) 540-1332</a> to schedule. Already have an account? Log in to the <a href="https://20968.portal.athenahealth.com" target="_blank" rel="noopener">patient portal</a>.</p>
+<section class="gate" id="gate" aria-labelledby="gateT">
+<h2 id="gateT">Is the patient new or existing?</h2>
+<p>If you are booking for a family member, choose for them.</p>
+<div class="gate-g">
+<button type="button" data-pt="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M19 7v6m-3-3h6"/></svg><span><b>New patient</b><small>First visit to My Med Clinic</small></span></button>
+<button type="button" data-pt="existing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 11l2 2 4-4"/></svg><span><b>Existing patient</b><small>Has been seen here before</small></span></button>
+</div></section>
+<p class="note" id="note" tabindex="-1" hidden><strong>Booking as <span id="asPt"></span>.</strong> <button type="button" id="chPt">Change</button><br>Pick a provider, a day and a time. Appointments are 30 minutes, Monday to Friday, 9:30 AM to 4:00 PM. Our front desk confirms by text or phone, usually within one business day. <span id="noteNew">Before your visit, please fill in your <a href="../new-patients/#forms">registration form</a>.</span><span id="noteEx">For your health records, open the <a href="https://20968.portal.athenahealth.com" target="_blank" rel="noopener">patient portal</a>.</span></p>
 <div id="providers"></div>
 </div></div>
 </main>
@@ -375,7 +382,7 @@ function fmtT(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;re
 function slots(i){var d=dayAt(i),w=d.getUTCDay(),h=HOURS[w];if(!h||CLOSED.indexOf(d.toISOString().slice(5,10))>-1)return[];var out=[];for(var m=h[0];m<=h[1];m+=STEP){if(i===0&&m<now.min+LEAD)continue;out.push(m);}return out;}
 
 var qs={};try{new URLSearchParams(location.search).forEach(function(v,k){qs[k]=v});}catch(e){}
-var state={week:0,mode:'In-person',reason:'Sick visit',open:null};
+var state={pt:qs.patient==='new'||qs.patient==='existing'?qs.patient:null,week:0,mode:'In-person',reason:'Sick visit',open:null};
 var rs=document.getElementById('fReason');
 if(qs.reason){var r=qs.reason.toLowerCase();[].forEach.call(rs.options,function(o){if(r.indexOf(o.text.toLowerCase().split(' (')[0])===0||o.text.toLowerCase()===r)state.reason=o.text;});}
 if(qs.provider==='soumya')state.reason='Mental health visit';
@@ -383,11 +390,20 @@ if(qs.mode&&/virtual/i.test(qs.mode))state.mode='Virtual';
 rs.value=state.reason;
 function forReason(p){var mh=state.reason==='Mental health visit';return p.key==='soumya'?mh:!mh;}
 rs.addEventListener('change',function(){state.reason=rs.value;state.open=null;render();});
+document.querySelectorAll('#gate [data-pt]').forEach(function(b){b.addEventListener('click',function(){state.pt=b.dataset.pt;state.open=null;render();window.scrollTo({top:0,behavior:'smooth'});document.getElementById('note').focus({preventScroll:true});});});
+document.getElementById('chPt').addEventListener('click',function(){state.pt=null;state.open=null;render();document.querySelector('#gate [data-pt]').focus();});
 document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){state.mode=b.dataset.mode;state.open=null;render();});});
 document.getElementById('prevW').addEventListener('click',function(){if(state.week>0){state.week--;state.open=null;render();}});
 document.getElementById('nextW').addEventListener('click',function(){if(state.week<WEEKS-1){state.week++;state.open=null;render();}});
 
+function ptLabel(){return state.pt==='existing'?'Existing patient':'New patient';}
 function render(){
+  var has=!!state.pt;
+  document.getElementById('gate').hidden=has;document.getElementById('note').hidden=!has;document.querySelector('.filters').hidden=!has;
+  document.getElementById('asPt').textContent=state.pt==='existing'?'an existing patient':'a new patient';
+  document.getElementById('noteNew').hidden=state.pt!=='new';document.getElementById('noteEx').hidden=state.pt!=='existing';
+  document.querySelector('.bk-title h1').textContent=has?'Choose a provider':'Book an appointment';
+  if(!has){document.getElementById('providers').innerHTML='';return;}
   document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===state.mode);});
   var s=state.week*7, a=dayAt(s), z=dayAt(s+6);
   document.getElementById('range').textContent=DOW[a.getUTCDay()]+', '+MON[a.getUTCMonth()]+' '+a.getUTCDate()+' to '+DOW[z.getUTCDay()]+', '+MON[z.getUTCMonth()]+' '+z.getUTCDate();
@@ -428,18 +444,20 @@ function openBook(p,i,m,ev){
   if(ev&&!ev.isTrusted)return;
   var d=dayAt(i),when=DOWL[d.getUTCDay()]+', '+MON[d.getUTCMonth()]+' '+d.getUTCDate()+' at '+fmtT(m),shownReason=p.key==='soumya'?'Appointment':state.reason;
   body.innerHTML='<div class="dlg-h"><h2 id="dlgTitle">Request this appointment</h2><button class="x" type="button" aria-label="Close">&times;</button></div>'+
-  '<div class="sum"><div><span>Provider</span><span>'+p.name+'</span></div><div><span>When</span><span>'+when+'</span></div><div><span>Visit</span><span>'+state.mode+'</span></div><div><span>Reason</span><span>'+shownReason+'</span></div></div>'+
+  '<div class="sum"><div><span>Patient</span><span>'+ptLabel()+'</span></div><div><span>Provider</span><span>'+p.name+'</span></div><div><span>When</span><span>'+when+'</span></div><div><span>Visit</span><span>'+state.mode+'</span></div><div><span>Reason</span><span>'+shownReason+'</span></div></div>'+
   '<form id="bk" novalidate><div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>'+
-  '<div class="field"><label for="fn">Full name</label><input id="fn" name="name" autocomplete="name" required maxlength="80"></div>'+
+  '<div class="field"><label for="fn">Your full name</label><input id="fn" name="name" autocomplete="name" required maxlength="80"></div>'+
   '<div class="grid2"><div class="field"><label for="ph">Mobile phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20"></div>'+
   '<div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required maxlength="120"></div></div>'+
-  '<div class="field"><label for="pt">I am</label><select id="pt" name="patient_type"><option>A new patient</option><option>Scheduling for a family member</option></select></div>'+
+  '<div class="field"><label for="pt">Who is this visit for?</label><select id="pt" name="visit_for"><option value="me">Me</option><option value="family">A family member</option></select></div>'+
+  '<div class="field" id="pnF" hidden><label for="pn">Patient\'s full name</label><input id="pn" name="patient_name" autocomplete="off" maxlength="80"></div>'+
   '<label class="consent"><input type="checkbox" name="sms_ok" value="yes"> <span>Text me about this appointment (optional) <small>(message and data rates may apply, reply STOP to opt out)</small></span></label>'+
   '<p class="privacy">For your privacy, please do not include health details here. We use your details only to confirm this appointment.</p>'+
   '<button class="btn btn-p" type="submit" id="sb" style="width:100%">Request '+fmtT(m)+'</button><p class="err" id="err" role="alert"></p></form>';
   body.querySelector('.x').addEventListener('click',closeDlg);
   dlg.showModal();openedAt=Date.now();body.querySelector('#fn').focus();
   var f=body.querySelector('#bk');
+  f.pt.addEventListener('change',function(){f.querySelector('#pnF').hidden=f.pt.value!=='family';});
   f.addEventListener('submit',function(e){
     e.preventDefault();var err=f.querySelector('#err'),sb=f.querySelector('#sb');err.textContent='';
     var x=Object.fromEntries(new FormData(f).entries());
@@ -457,9 +475,11 @@ function openBook(p,i,m,ev){
     var dg=(x.phone||'').replace(/\D/g,'');if(dg.length===11&&dg[0]==='1')dg=dg.slice(1);
     if(dg.length!==10){err.textContent='Enter a 10-digit mobile number.';f.ph.focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.email||'')){err.textContent='Enter a valid email address.';f.em.focus();return;}
+    var fam=x.visit_for==='family',pn=(x.patient_name||'').trim();
+    if(fam&&(pn.length<2||/(https?:|www\.|<)/i.test(pn))){err.textContent="Enter the patient's full name.";f.pn.focus();return;}
     sb.disabled=true;sb.textContent='Sending...';
     var detail='Requested '+when+' - '+state.mode+' - '+shownReason+' - with '+p.name;
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactName:x.name.trim(),contactPhone:'+1'+dg,contactEmail:x.email.trim(),data:{requester_name:x.name.trim(),requester_email:x.email.trim(),patient_type:(x.patient_type==='A new patient'?'New patient':'Family member scheduling')+' - '+shownReason,best_time:detail,requested_time:when,visit_mode:state.mode,visit_reason:shownReason,provider:p.name,sms_ok:x.sms_ok?'yes':'no',source:'website booking page'}})})
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactName:x.name.trim(),contactPhone:'+1'+dg,contactEmail:x.email.trim(),data:{requester_name:x.name.trim(),requester_email:x.email.trim(),patient_type:ptLabel()+(fam?' ('+pn+', booked by a family member)':''),best_time:detail,requested_time:when,visit_mode:state.mode,visit_reason:shownReason,provider:p.name,sms_ok:x.sms_ok?'yes':'no',source:'website booking page'}})})
       .then(function(r){if(!r.ok)throw 0;done();})
       .catch(function(){sb.disabled=false;sb.textContent='Request '+fmtT(m);err.innerHTML='Your request did not go through. Call us at <a href="tel:+13015401332">(301) 540-1332</a> or try again.';});
   });
