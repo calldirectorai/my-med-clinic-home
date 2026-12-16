@@ -220,3 +220,18 @@ section{padding:60px 0}
   .callbar .btn{padding:13px 10px}
   [id^="ultra-fast-widget-bubble"]{bottom:86px!important}.cd-bubble{bottom:160px;right:16px}
 }
+
+/* Home hero with clinic photo */
+.hero-photo{background:var(--pine-dd);padding:60px 0 64px}
+.hero-photo .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero-photo::after{inset:0;width:auto;height:auto;border-radius:0;background:linear-gradient(90deg,rgba(15,42,37,.93) 0%,rgba(15,42,37,.84) 38%,rgba(15,42,37,.5) 62%,rgba(15,42,37,.3) 100%)}
+.hero-photo .eyebrow{color:var(--gold)}
+.hero-photo h1{color:#fff}.hero-photo h1 em{color:#F2C468}
+.hero-photo .lead,.hero-photo .checks li,.hero-photo .hero-call{color:#E6F0EB}
+.hero-photo .checks svg{color:var(--gold)}
+@media (max-width:980px){
+  .hero-photo{padding-top:0}
+  .hero-photo .hero-bg{position:relative;inset:auto;height:230px;display:block;margin-bottom:26px;object-position:center 45%}
+  .hero-photo::after{inset:0 0 auto 0;height:230px;background:linear-gradient(180deg,rgba(15,42,37,.12) 45%,rgba(15,42,37,1) 100%)}
+}
+.photo img{object-position:center 75%}
