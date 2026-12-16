@@ -378,7 +378,7 @@
 </script>
 <script id="mmc-links">
 /* athenahealth links: paste the clinic's URLs here when we have them. Empty = interim "Request a visit" mode. */
-window.MMC_LINKS={book:'',portal:'',pay:''};
+window.MMC_LINKS={book:'',portal:'https://20968.portal.athenahealth.com',pay:''};
 (function(){var L=window.MMC_LINKS,b=document.querySelector('a.brand'),up=(b&&b.getAttribute('href')==='../')?'../':'';
 function swap(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/Book an appointment|Book appointment/,'Request a visit').replace('Book visit','Request visit');}}
 document.querySelectorAll('[data-link]').forEach(function(a){var k=a.getAttribute('data-link'),u=L[k];
