@@ -360,14 +360,14 @@
 
 <script>
 (function(){
-/* Providers: add a provider by adding an entry here (photo is optional). */
+/* Providers: add a provider by adding an entry here (photo is optional). days = weekdays worked (1=Mon ... 5=Fri); leave it out for every weekday. */
 var PROVIDERS=[
   {key:'ajmal', name:'Farzana Ajmal, MD', role:'Family Medicine and Geriatric Medicine, board certified in both', initials:'FA', photo:'https://app.calldirector.ai/objects/quick-uploads/2059/bbc44507ec7e6752.jpg',
    interests:'Preventive care, chronic conditions, senior care, memory concerns', modes:['In-person','Virtual']},
   {key:'soumya', name:'Soumya Mannoor Punnoose, PMHNP-BC', role:'Board-certified Psychiatric Mental Health Nurse Practitioner', initials:'SP', photo:'https://app.calldirector.ai/objects/quick-uploads/2059/1a041d6bafa958c4.jpg',
    interests:'Psychiatric evaluation, medication management, all ages', modes:['In-person','Virtual']},
   {key:'olawale', name:'Olawale Wale-Aremu, DNP', role:'Doctor of Nursing Practice, Family Nurse Practitioner', initials:'OW',
-   interests:'Family medicine, DOT physicals (FMCSA-certified medical examiner)', modes:['In-person']}
+   interests:'Family medicine, DOT physicals (FMCSA-certified medical examiner)', modes:['In-person'], days:[1,3], daysText:'Mondays and Wednesdays'}
 ];
 /* Appointments: Monday to Friday, 9:30 AM to 4:00 PM Eastern, 30 minutes each (last one starts 3:30 PM). */
 var HOURS={1:[570,930],2:[570,930],3:[570,930],4:[570,930],5:[570,930]}; // first start, last start (minutes)
@@ -381,7 +381,7 @@ function etNow(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_Yo
 var now=etNow(), base=new Date(Date.UTC(now.y,now.m,now.d));
 function dayAt(i){return new Date(base.getTime()+i*864e5);}
 function fmtT(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+' '+ap;}
-function slots(i){var d=dayAt(i),w=d.getUTCDay(),h=HOURS[w];if(!h||CLOSED.indexOf(d.toISOString().slice(5,10))>-1)return[];var out=[];for(var m=h[0];m<=h[1];m+=STEP){if(i===0&&m<now.min+LEAD)continue;out.push(m);}return out;}
+function slots(i,p){var d=dayAt(i),w=d.getUTCDay(),h=HOURS[w];if(!h||(p.days&&p.days.indexOf(w)<0)||CLOSED.indexOf(d.toISOString().slice(5,10))>-1)return[];var out=[];for(var m=h[0];m<=h[1];m+=STEP){if(i===0&&m<now.min+LEAD)continue;out.push(m);}return out;}
 
 var qs={};try{new URLSearchParams(location.search).forEach(function(v,k){qs[k]=v});}catch(e){}
 var state={pt:qs.patient==='new'||qs.patient==='existing'?qs.patient:null,week:0,mode:'In-person',reason:'Sick visit',open:null};
@@ -416,11 +416,11 @@ function render(){
   var lead=state.reason.indexOf('Physical')===0?'olawale':qs.provider;list.sort(function(a,b){return (b.key===lead)-(a.key===lead);});
   list.forEach(function(p,pi){
     var card=document.createElement('article');card.className='prov';
-    var soon=-1;for(var i=s;i<s+7;i++){if(slots(i).length){soon=i;break;}}
+    var soon=-1;for(var i=s;i<s+7;i++){if(slots(i,p).length){soon=i;break;}}
     var html='<div class="prov-top"><div class="avatar">'+(p.photo?'<img src="'+p.photo+'" alt="">':p.initials)+'</div><div><h2>'+p.name+'</h2><p class="role">'+p.role+'</p>'+
       '<a class="loc-chip" href="https://www.google.com/maps/search/?api=1&query=My+Med+Clinic+13225+Executive+Park+Terrace+Germantown+MD+20874" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M12 5v6"/></svg>'+(state.mode==='Virtual'?'Video visit from home':'My Med Clinic, Germantown')+'</a></div>'+
-      '<div class="meta"><b>Clinical interests</b>'+p.interests+'</div></div><div class="days" role="list">';
-    for(var i=s;i<s+7;i++){var d=dayAt(i),n=slots(i).length,lab=i===0?'Today':i===1?'Tomorrow':DOWL[d.getUTCDay()];
+      '<div class="meta"><b>Clinical interests</b>'+p.interests+(p.daysText?'<br><b>Available</b>'+p.daysText:'')+'</div></div><div class="days" role="list">';
+    for(var i=s;i<s+7;i++){var d=dayAt(i),n=slots(i,p).length,lab=i===0?'Today':i===1?'Tomorrow':DOWL[d.getUTCDay()];
       html+='<button type="button" role="listitem" class="day'+(n?' has':'')+'" data-day="'+i+'"'+(n?' aria-expanded="'+(state.open&&state.open.p===pi&&state.open.d===i)+'"':' disabled')+' aria-label="'+lab+', '+MON[d.getUTCMonth()]+' '+d.getUTCDate()+(n?', '+n+' times available':', no times')+'"><span class="dw">'+lab+'</span><span class="dd">'+MON[d.getUTCMonth()]+' '+d.getUTCDate()+'</span><span class="dn">'+(n?n+' times':'No times')+'</span>'+(i===soon?'<span class="soon">Soonest</span>':'')+'</button>';}
     html+='</div><div class="slots" hidden></div>';
     card.innerHTML=html;box.appendChild(card);
@@ -429,7 +429,7 @@ function render(){
   });
 }
 function showSlots(card,p,i){
-  var box=card.querySelector('.slots'),d=dayAt(i),list=slots(i);box.hidden=false;
+  var box=card.querySelector('.slots'),d=dayAt(i),list=slots(i,p);box.hidden=false;
   var groups=[['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]],h='<h3>'+DOWL[d.getUTCDay()]+', '+MON[d.getUTCMonth()]+' '+d.getUTCDate()+'</h3>';
   groups.forEach(function(g){var t=list.filter(function(m){return m>=g[1]&&m<g[2];});if(!t.length)return;h+='<p class="grp">'+g[0]+'</p><div class="times">'+t.map(function(m){return '<button type="button" class="time" data-m="'+m+'">'+fmtT(m)+'</button>';}).join('')+'</div>';});
   box.innerHTML=h||'<p class="empty">No times left this day.</p>';
